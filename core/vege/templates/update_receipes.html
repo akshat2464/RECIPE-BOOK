@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{%block start%}
+
+<div class="container mt-5" >
+
+  <form class="col-6 mx-auto card p-3 shadow-lg" method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    <h2>UPDATE RECIPE</h2>
+    <hr>
+    <div class="mb-3">
+        <label for="exampleInputEmail1" class="form-label">Receipe name</label>
+        <input name="receipe_name" value="{{receipe.receipe_name}}" type="text" required class="form-control" >   
+    </div>
+    <div class="mb-3">
+        <label for="exampleInputPassword1"  class="form-label">Receipe Description</label>
+        <textarea name="receipe_description"  class="form-control" required>{{receipe.receipe_description}}</textarea>
+    </div>
+    <div class="mb-3">
+        <label for="recipe_image" class="form-label">Recipe Image</label>
+        <input name="receipe_image" value="{{receipe.receipe_image}}" type="file" id="recipe_image" class="form-control">
+    </div>
+    <button type="submit" class="btn btn-primary">Update Receipe</button>
+  </form>
+
+
+</div>
+
+{% endblock %}
